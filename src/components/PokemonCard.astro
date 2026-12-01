@@ -1,0 +1,27 @@
+---
+import { buildPokemonMediaAttrs } from '../helpers/pokemon';
+
+interface Props {
+  id: string;
+  name: string;
+}
+
+const { id, name } = Astro.props;
+
+const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName } = buildPokemonMediaAttrs(id, name);
+---
+
+<li class="relative isolate p-3 border border-slate-500 rounded-2xl has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
+  <img src={pokemonImgUrl} alt={pokemonImgAlt} transition:name={pokemonImgTransitionName} />
+
+  <hr class="my-2 text-slate-600" />
+
+  <h3 class="text-2xl font-semibold capitalize">
+    <a
+      href={`/pokemons/${name}`}
+      class="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+    >
+      {name}
+    </a>
+  </h3>
+</li>

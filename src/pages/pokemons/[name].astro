@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import { buildPokemonMediaAttrs, getPokemonIdByUrl } from '../../helpers/pokemon';
+import type { PokemonListResponse } from '../../interfaces/pokeapi.interface';
+
+// Generate 151 static pages. One for each Pokemon.
+export const getStaticPaths = (async () => {
+  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+  const { results } = (await res.json()) as PokemonListResponse;
+
+  return results.map((pokemon) => ({
+    params: {
+      name: pokemon.name,
+    },
+    props: {
+      id: getPokemonIdByUrl(pokemon.url),
+      name: pokemon.name,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { id, name } = Astro.props;
+
+const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName, pokemonAudioUrl } =
+  buildPokemonMediaAttrs(id, name);
+---
+
+<MainLayout title={name}>
+  <a href="/" class="appearance-none text-blue-400 text-lg">
+    ← Go back
+  </a>
+
+  <hr class="my-4 md:my-6" />
+
+  <h1 class="text-4xl font-semibold capitalize">{name}</h1>
+  <img src={pokemonImgUrl} alt={pokemonImgAlt} transition:name={pokemonImgTransitionName} />
+  <figure>
+    <figcaption>Listen to it's cry:</figcaption>
+    <audio controls src={pokemonAudioUrl}></audio>
+  </figure>
+</MainLayout>
