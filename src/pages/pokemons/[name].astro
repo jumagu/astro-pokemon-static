@@ -27,7 +27,11 @@ const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName, pokemonAudioUrl 
   buildPokemonMediaAttrs(id, name);
 ---
 
-<MainLayout title={name}>
+<MainLayout
+  title={`#${id} ${name}`}
+  description={`Basic information about the ${name} Pokemon`}
+  image={pokemonImgUrl}
+>
   <a href="/" class="appearance-none text-blue-400 text-lg">
     ← Go back
   </a>
