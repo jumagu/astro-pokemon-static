@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import MainLayout from '../../layouts/MainLayout.astro';
+import PokemonCard from '../../components/PokemonCard.astro';
+import { getPokemonIdByUrl } from '../../helpers/pokemon';
+import type { PokemonListResponse } from '../../interfaces/pokeapi.interface';
+
+const title = 'Home';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+  const data = (await res.json()) as PokemonListResponse;
+
+  const pokemons = data.results.map((r) => ({
+    id: getPokemonIdByUrl(r.url),
+    name: r.name,
+  }));
+
+  return paginate(pokemons, { pageSize: 12 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<MainLayout title={title}>
+  <h1 class="text-4xl font-semibold">Pokemons</h1>
+
+  <hr class="my-4 md:my-6" />
+
+  <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-6">
+    {page.data.map((pokemon) => (
+      <PokemonCard {...pokemon} />
+    ))}
+  </ul>
+
+  <nav aria-label="Pagination">
+    <ul class="w-fit flex gap-4 pt-4 mx-auto md:gap-6 md:pt-6">
+      <li>
+        <a href={page.url.prev} class:list={['nav-btn', page.url.prev ? 'active' : 'disabled']}>
+          Back
+        </a>
+      </li>
+      <li>
+        <span class="inline-block border rounded py-2 px-4">{page.currentPage}</span>
+      </li>
+      <li>
+        <a href={page.url.next} class:list={['nav-btn', page.url.next ? 'active' : 'disabled']}>
+          Next
+        </a>
+      </li>
+    </ul>
+  </nav>
+</MainLayout>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .nav-btn {
+    @apply inline-block py-2 px-4 rounded select-none transition-colors;
+  }
+
+  .nav-btn.active {
+    @apply bg-blue-500 hover:bg-blue-700;
+  }
+
+  .nav-btn.disabled {
+    @apply bg-slate-500 cursor-not-allowed;
+  }
+</style>
