@@ -1,9 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
-import MainLayout from '../../layouts/MainLayout.astro';
-import { buildPokemonMediaAttrs, getPokemonIdByUrl } from '../../helpers/pokemon';
-import type { PokemonListResponse } from '../../interfaces/pokeapi.interface';
+import MainLayout from '@layouts/MainLayout.astro';
+import { buildPokemonMediaAttrs, getPokemonIdByUrl } from '@helpers/pokemon';
+import type { PokemonListResponse } from '@interfaces/pokeapi.interface';
 
 // Generate 151 static pages. One for each Pokemon.
 export const getStaticPaths = (async () => {
