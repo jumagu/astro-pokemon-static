@@ -32,9 +32,15 @@ const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName, pokemonAudioUrl 
   description={`Basic information about the ${name} Pokemon`}
   image={pokemonImgUrl}
 >
-  <a href="/" class="appearance-none text-blue-400 text-lg">
+  <!-- ! This anchor only redirects to '/' -->
+  <!-- ! If the user had come in through the paginated list, clicking would send them back to the Home page, which isn't paginated, and that would feel odd.  -->
+  <!-- <a href="/" class="appearance-none text-blue-400 text-lg">
     ← Go back
-  </a>
+  </a> -->
+
+  <button class="appearance-none text-blue-400 text-lg cursor-pointer" onclick="history.back()">
+    ← Go back
+  </button>
 
   <hr class="my-4 md:my-6" />
 

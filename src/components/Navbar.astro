@@ -1,0 +1,35 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/pokemons/1', label: 'Pagination' },
+  { href: '/favorites', label: 'Favorites' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-slate-950 sticky top-0 z-10">
+  <div class="layout-content py-6">
+    <nav>
+      <ul class="flex items-center gap-3 sm:gap-12">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class:list={
+                href === currentPath ? 'text-gray-200' : 'text-gray-300 hover:text-gray-200'
+              }
+            >
+              {label}
+            </a>
+            {href === currentPath ? (
+              <div transition:name="link-underline" class="border-b-2 border-blue-500 -mx-2" />
+            ) : (
+              <div class="border-b-2 border-transparent" />
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,1 +1,23 @@
 @import 'tailwindcss';
+
+:root {
+  --layout-max-width: 80rem;
+  --layout-gutter: 1rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-gutter: 2rem;
+  }
+}
+
+@utility layout-content {
+  width: min(var(--layout-max-width), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
