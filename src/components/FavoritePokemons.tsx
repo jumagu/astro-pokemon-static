@@ -1,4 +1,4 @@
-import { createSignal, For } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
 
 import { FavoritePokemonCard } from './FavoritePokemonCard';
 import type { FavoritePokemon } from '@interfaces/pokemon.interface';
@@ -16,16 +16,24 @@ export const FavoritePokemons = () => {
     setPokemons(newPokemons);
   };
 
+  if (pokemons().length === 0)
+    return <p class="italic">You haven't saved any favorite Pokémon yet.</p>;
+
   return (
-    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-6">
-      {/* Note: Astro components can't be used directly inside an island.
+    <Show
+      when={pokemons().length > 0}
+      fallback={<p class="italic">You haven't saved any favorite Pokémon yet.</p>}
+    >
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-6">
+        {/* Note: Astro components can't be used directly inside an island.
       You can pass Astro components to an island through props, but the
       content will be static. */}
-      <For each={pokemons()}>
-        {(pokemon) => (
-          <FavoritePokemonCard pokemon={pokemon} onRemove={() => handleRemove(pokemon)} />
-        )}
-      </For>
-    </ul>
+        <For each={pokemons()}>
+          {(pokemon) => (
+            <FavoritePokemonCard pokemon={pokemon} onRemove={() => handleRemove(pokemon)} />
+          )}
+        </For>
+      </ul>
+    </Show>
   );
 };
