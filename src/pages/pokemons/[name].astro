@@ -1,6 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
+import { Icon } from 'astro-icon/components';
+
 import MainLayout from '@layouts/MainLayout.astro';
 import { buildPokemonMediaAttrs, getPokemonIdByUrl } from '@helpers/pokemon';
 import type { PokemonListResponse } from '@interfaces/pokeapi.interface';
@@ -44,10 +46,82 @@ const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName, pokemonAudioUrl 
 
   <hr class="my-4 md:my-6" />
 
-  <h1 class="text-4xl font-semibold capitalize">{name}</h1>
+  <div class="flex items-end gap-4">
+    <h1 class="text-4xl font-semibold capitalize">{name}</h1>
+    <button id="btn-favorite" data-id={id} data-name={name} class="text-red-500 cursor-pointer">
+      <Icon name="heart-outlined" size={32} />
+      <Icon name="heart-filled" size={32} class="hidden" />
+    </button>
+  </div>
   <img src={pokemonImgUrl} alt={pokemonImgAlt} transition:name={pokemonImgTransitionName} />
   <figure>
     <figcaption>Listen to it's cry:</figcaption>
     <audio controls src={pokemonAudioUrl}></audio>
   </figure>
 </MainLayout>
+
+<script>
+  // Recommended way to do this -> https://docs.astro.build/en/guides/client-side-scripts/
+
+  interface FavoritePokemon {
+    id: number;
+    name: string;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const btnFavorite = document.querySelector<HTMLButtonElement>('#btn-favorite');
+    if (!btnFavorite) return;
+
+    const { id, name } = btnFavorite.dataset;
+    const [heartOutlineIcon, heartFilledIcon] = btnFavorite.querySelectorAll('[data-icon]');
+
+    let favoritePokemons: FavoritePokemon[] = JSON.parse(localStorage.getItem('favorites') ?? '[]');
+
+    const showHeart = () => {
+      const isFavorite = favoritePokemons.some((fav) => fav.name === name);
+      if (!isFavorite) return;
+
+      heartOutlineIcon.classList.add('hidden');
+      heartFilledIcon.classList.remove('hidden');
+    };
+
+    const toggleFavorite = () => {
+      const isFavorite = favoritePokemons.some((fav) => fav.name === name);
+
+      if (isFavorite) {
+        favoritePokemons = favoritePokemons.filter((fav) => fav.name !== name);
+      } else {
+        favoritePokemons.push({
+          id: Number(id),
+          name: name!,
+        });
+      }
+
+      localStorage.setItem('favorites', JSON.stringify(favoritePokemons));
+    };
+
+    btnFavorite.addEventListener('click', () => {
+      heartOutlineIcon.classList.toggle('hidden');
+      heartFilledIcon.classList.toggle('hidden');
+
+      toggleFavorite();
+    });
+
+    showHeart();
+  });
+</script>
+
+<!-- ? Using define:vars on a <script> tag implies the is:inline directive -->
+<!-- ? In that case, there's no need to use the astro:page-load wrapper, because the inline script already runs after each navigation. -->
+<!-- ? The downside is now you need to add 'data-astro-rerun' property. Without it, Astro skips the script when you go back to a Pokémon you already visited, and the button stops working. -->
+<!-- ? The other downside is that since the script is now inline, it do loses TypeScript capabilities -->
+<!-- ? https://docs.astro.build/en/reference/directives-reference/ -->
+<!-- <script define:vars={{ id, name }} data-astro-rerun>
+  const btnFavorite = document.querySelector('#btn-favorite');
+  const [heartOutlineIcon, heartFilledIcon] = document.querySelectorAll('[data-icon]');
+
+  btnFavorite?.addEventListener('click', () => {
+    heartOutlineIcon.classList.toggle('hidden');
+    heartFilledIcon.classList.toggle('hidden');
+  });
+</script> -->
