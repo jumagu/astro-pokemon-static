@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import solidJs from '@astrojs/solid-js';
 
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
@@ -14,5 +15,5 @@ export default defineConfig({
     enabled: false,
   },
 
-  integrations: [icon()],
+  integrations: [icon(), solidJs()],
 });

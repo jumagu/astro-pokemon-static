@@ -1,0 +1,28 @@
+---
+import MainLayout from '@layouts/MainLayout.astro';
+import { Counter } from '@components/Counter';
+
+const counterValue = 20;
+---
+
+<MainLayout title="Favorites">
+  <h1 class="text-4xl font-semibold">Astro Islands</h1>
+
+  <hr class="my-4 md:my-6" />
+
+  <!-- ? View Transitions works with videos! -->
+  <video controls muted autoplay transition:persist="playing-video">
+    <source src="https://cdn.pixabay.com/video/2026/11/02/386675_large.mp4" type="video/mp4" />
+  </video>
+
+  <!-- ? Spacer -->
+  <div style="height: 2000px; background-color: antiquewhite" />
+
+  <!-- ? https://docs.astro.build/en/reference/directives-reference/#client-directives -->
+  <Counter
+    transition:persist="counter"
+    transition:persist-props
+    client:visible
+    initialValue={counterValue}
+  />
+</MainLayout>

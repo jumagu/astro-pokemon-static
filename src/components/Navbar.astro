@@ -3,6 +3,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/pokemons/1', label: 'Pagination' },
   { href: '/favorites', label: 'Favorites' },
+  { href: '/islands', label: 'Islands' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -10,7 +11,7 @@ const currentPath = Astro.url.pathname;
 
 <header class="bg-slate-950 sticky top-0 z-10">
   <div class="layout-content py-6">
-    <nav>
+    <nav aria-label="Main">
       <ul class="flex items-center gap-3 sm:gap-12">
         {navLinks.map(({ href, label }) => (
           <li>
@@ -23,9 +24,13 @@ const currentPath = Astro.url.pathname;
               {label}
             </a>
             {href === currentPath ? (
-              <div transition:name="link-underline" class="border-b-2 border-blue-500 -mx-2" />
+              <div
+                transition:name="link-underline"
+                class="border-b-2 border-blue-500 -mx-2"
+                aria-hidden="true"
+              />
             ) : (
-              <div class="border-b-2 border-transparent" />
+              <div class="border-b-2 border-transparent" aria-hidden="true" />
             )}
           </li>
         ))}

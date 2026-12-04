@@ -61,13 +61,9 @@ const { pokemonImgUrl, pokemonImgAlt, pokemonImgTransitionName, pokemonAudioUrl 
 </MainLayout>
 
 <script>
+  import type { FavoritePokemon } from '@interfaces/pokemon.interface';
+
   // Recommended way to do this -> https://docs.astro.build/en/guides/client-side-scripts/
-
-  interface FavoritePokemon {
-    id: number;
-    name: string;
-  }
-
   document.addEventListener('astro:page-load', () => {
     const btnFavorite = document.querySelector<HTMLButtonElement>('#btn-favorite');
     if (!btnFavorite) return;

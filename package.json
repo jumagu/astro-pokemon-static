@@ -12,9 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/solid-js": "^8.0.0",
+    "@solidjs/web": "^2.0.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
+    "solid-js": "^2.0.4",
     "tailwindcss": "^4.3.5"
   }
 }
